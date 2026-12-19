@@ -5,7 +5,6 @@ return {
 
     opts = {
         options = {
-            theme = "tokyonight",
             disabled_filetypes = { "dashboard" },
         },
         sections = {

@@ -15,10 +15,11 @@ local options = {
     foldlevelstart = 20,
     laststatus = 3,
     showcmd = false,
-    -- cursorline = true,
+    cursorline = true,
     conceallevel = 2,
     ignorecase = true,
     autochdir = true,
+    mousescroll = "ver:3,hor:0",
 }
 
 local globals = {
@@ -26,6 +27,7 @@ local globals = {
     skip_ts_context_commentstring_module = true,
     loaded_netrw = 1,
     loaded_netrwPlugin = 1,
+    snippet_no_default_mappings = true
 }
 
 for key, value in pairs(options) do
@@ -40,16 +42,6 @@ end
 --  vim.opt.textwidth = 100
 --  vim.opt.colorcolumn = '80'
 
--- vim.g.netrw_banner = 0
--- vim.g.netrw_altv = 1
--- vim.cmd("cd %:p:h")
-
--- vim.api.nvim_create_augroup("cmdline", { clear = true })
--- vim.api.nvim_create_autocmd("CmdlineLeave", {
---     group = "cmdline",
---     callback = function()
---         vim.fn.timer_start(5000, function()
---             vim.cmd("echon ' '")
---         end)
---     end,
--- })
+vim.filetype.add({
+    extension = { as = "asm" },
+})

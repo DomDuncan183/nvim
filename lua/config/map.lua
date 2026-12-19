@@ -3,23 +3,25 @@ local map = vim.keymap.set
 map("n", "[b", vim.cmd.bprev)
 map("n", "]b", vim.cmd.bnext)
 
-map("i", "<C-;>", "<C-c>A;")
-map("n", "<C-;>", "A;<C-c>")
-map("i", "<C-c>", "<esc>")
+map("n", "<leader>tt", function()
+    vim.diagnostic.enable(not vim.diagnostic.is_enabled())
+end, { noremap = true, silent = true, desc = "toggle vim diagnostics" })
+
+vim.keymap.set("n", "i", function()
+    return vim.api.nvim_get_current_line():match("^%s*$") and '"_cc' or "i"
+end, { expr = true, desc = "Insert with indentation on blank lines" })
+
+map("i", "<M-;>", "<C-c>A;")
+map("n", "<M-;>", "A;<C-c>")
+
 map("n", "Q", "<nop>")
 map("n", "<F1>", "<nop>")
 map("n", "q:", "<nop>")
+map("n", "<C-z>", "<nop>")
 
 map("n", "-", vim.cmd.Oil)
 map("n", "<leader>lz", vim.cmd.Lazy)
-map("n", "<leader>zm", vim.cmd.ZenMode)
-map("n", "<leader>tw", vim.cmd.Twilight)
-
--- term
-map("n", "<leader>tm", "<cmd>tabnew<cr><cmd>terminal<cr>i")
-map("t", "<esc>", "<C-\\><C-N>")
-map("t", "<C-M-q>", "<C-\\><C-N><cmd>bd!<cr>")
-map("n", "<C-M-q>", "<cmd>bd!<cr>")
+map("n", "<leader>bd", "<cmd>bdelete<cr>")
 
 -- clear highlights
 map("n", "<leader>hl", vim.cmd.noh)
@@ -29,8 +31,8 @@ map("n", "<leader>sv", "<C-w>v<C-w>l")
 map("n", "<leader>sh", "<C-w>s<C-w>j")
 map("n", "<leader>sk", "<cmd>q<cr>")
 map("n", "<leader>ve", "<C-w>=")
-map("n", "<leader>vh", "<C-w>_")
-map("n", "<leader>vv", "<C-w>|")
+map("n", "<leader>vv", "<C-w>_")
+map("n", "<leader>vh", "<C-w>|")
 
 -- move between windows
 map("n", "<M-h>", "<C-w>h")
@@ -38,19 +40,9 @@ map("n", "<M-j>", "<C-w>j")
 map("n", "<M-k>", "<C-w>k")
 map("n", "<M-l>", "<C-w>l")
 map("t", "<M-h>", "<C-\\><C-N><C-w>h")
-map("t", "<M-j>", "<C-\\><C-N><C-w>h")
-map("t", "<M-k>", "<C-\\><C-N><C-w>h")
-map("t", "<M-l>", "<C-\\><C-N><C-w>h")
-
--- tabs
-map("n", "<leader>tn", vim.cmd.tabnew)
-map("n", "<leader>tk", vim.cmd.tabclose)
-map("n", "<M-n>", vim.cmd.tabn)
-map("n", "<M-p>", vim.cmd.tabp)
-
--- moves blocks with indentation
--- map("v", "J", ":m '<+1<cr>gv=gv")
--- map("v", "K", ":m '<-2<cr>gv=gv")
+map("t", "<M-j>", "<C-\\><C-N><C-w>j")
+map("t", "<M-k>", "<C-\\><C-N><C-w>k")
+map("t", "<M-l>", "<C-\\><C-N><C-w>l")
 
 -- puts cursor back
 map("n", "J", "mzJ`z")
@@ -69,7 +61,7 @@ map("n", "N", "Nzzzv")
 
 -- deletes the highlight
 -- into the void register
-map("x", "<leader>p", "'_dP")
+map("x", "<leader>p", '"_dP')
 
 -- system clipboard
 map({ "n", "v" }, "<leader>y", '"+y')

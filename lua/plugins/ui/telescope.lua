@@ -1,6 +1,6 @@
 return {
     "nvim-telescope/telescope.nvim",
-    -- dependencies = "nvim-tree/nvim-web-devicons",
+    dependencies = { "nvim-lua/plenary.nvim", "nvim-tree/nvim-web-devicons" },
     cmd = "Telescope",
     lazy = true,
 
